@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+/* Custom Utilities and Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 6, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(10, 11, 30, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-purple {
+  background: rgba(20, 10, 35, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(189, 0, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-gold {
+  background: rgba(25, 20, 10, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 189, 57, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Hide standard cursor if client wants custom cursor */
+.custom-cursor-active, 
+.custom-cursor-active * {
+  cursor: none !important;
+}
+.custom-cursor-active input,
+.custom-cursor-active select,
+.custom-cursor-active textarea,
+.custom-cursor-active option {
+  cursor: auto !important;
+}
+.custom-cursor-active input[type="text"] {
+  cursor: text !important;
+}
+
+/* Neon Glow utilities */
+.glow-blue {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+}
+.glow-purple {
+  text-shadow: 0 0 8px rgba(189, 0, 255, 0.6), 0 0 20px rgba(189, 0, 255, 0.3);
+}
+.glow-gold {
+  text-shadow: 0 0 8px rgba(255, 189, 57, 0.6), 0 0 20px rgba(255, 189, 57, 0.3);
+}
+.glow-pink {
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.6), 0 0 20px rgba(255, 0, 127, 0.3);
+}
+
+/* Keyframes & Custom Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes slow-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-rotate {
+  animation: slow-rotate 25s linear infinite;
+}
+
+@keyframes slow-rotate-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-slow-rotate-reverse {
+  animation: slow-rotate-reverse 20s linear infinite;
+}
+
+/* Shake hands animation for battle screen */
+@keyframes player-shake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-15deg) translateY(-10px);
+  }
+  40% {
+    transform: rotate(10deg) translateY(10px);
+  }
+  60% {
+    transform: rotate(-10deg) translateY(-5px);
+  }
+  80% {
+    transform: rotate(5deg) translateY(5px);
+  }
+}
+
+@keyframes opponent-shake {
+  0%, 100% {
+    transform: rotate(0deg) scaleX(-1);
+  }
+  20% {
+    transform: rotate(-15deg) translateY(-10px) scaleX(-1);
+  }
+  40% {
+    transform: rotate(10deg) translateY(10px) scaleX(-1);
+  }
+  60% {
+    transform: rotate(-10deg) translateY(-5px) scaleX(-1);
+  }
+  80% {
+    transform: rotate(5deg) translateY(5px) scaleX(-1);
+  }
+}
+
+.animate-player-shake {
+  animation: player-shake 0.8s ease-in-out infinite;
+}
+
+.animate-opponent-shake {
+  animation: opponent-shake 0.8s ease-in-out infinite;
+}
+
+/* Breathing animation for robot avatars */
+@keyframes robot-breath {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.02);
+  }
+}
+
+.animate-robot-breath {
+  animation: robot-breath 3s ease-in-out infinite;
+}
+
+/* Scanning radar effect */
+.radar-sweep {
+  background: conic-gradient(from 0deg at 50% 50%, rgba(0, 240, 255, 0.4) 0deg, rgba(0, 240, 255, 0) 90deg);
+  border-radius: 50%;
+  animation: slow-rotate 4s linear infinite;
+}

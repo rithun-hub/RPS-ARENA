@@ -1,0 +1,16 @@
+{
+  "name": "rps-arena",
+  "version": "1.0.0",
+  "description": "AAA-quality, premium, futuristic multiplayer Rock-Paper-Scissors web game.",
+  "scripts": {
+    "install-all": "npm install --prefix client && npm install --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev": "npx concurrently -n \"client,server\" -c \"blue,green\" \"npm run dev:client\" \"npm run dev:server\"",
+    "build:client": "npm run build --prefix client",
+    "start": "npm run start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
